@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Русификация HONGQI E-HS9 — Заводская прошивка по VIN</title>
+<meta name="description" content="Замена блока мультимедиа HONGQI E-HS9 с заводской русской прошивкой по VIN-коду. CarPlay сохраняется. Доставка по всей России и СНГ.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --red: #c8102e;
+    --gray: #f5f5f5;
+    --gray2: #e0e0e0;
+    --text: #1a1a1a;
+    --muted: #666;
+    --radius: 12px;
+    --max: 900px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,10,0.97);
+    backdrop-filter: blur(8px);
+    padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .logo { color: var(--white); font-weight: 700; font-size: 15px; letter-spacing: 0.5px; text-decoration: none; }
+  .logo span { color: var(--red); }
+  nav a.cta-nav {
+    background: var(--red); color: var(--white);
+    padding: 8px 20px; border-radius: 6px;
+    text-decoration: none; font-size: 14px; font-weight: 600;
+    transition: opacity .2s;
+  }
+  nav a.cta-nav:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    background: var(--black);
+    color: var(--white);
+    padding: 80px 24px 72px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(200,16,46,0.15);
+    border: 1px solid rgba(200,16,46,0.4);
+    color: #ff6b7a;
+    font-size: 12px; font-weight: 600; letter-spacing: 1px;
+    padding: 5px 14px; border-radius: 20px;
+    margin-bottom: 24px; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800; line-height: 1.15;
+    max-width: 780px; margin: 0 auto 20px;
+  }
+  .hero h1 em { color: var(--red); font-style: normal; }
+  .hero p {
+    font-size: clamp(16px, 2vw, 19px);
+    color: rgba(255,255,255,0.7);
+    max-width: 560px; margin: 0 auto 40px;
+  }
+  .hero-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--red); color: var(--white);
+    padding: 16px 36px; border-radius: 8px;
+    font-size: 16px; font-weight: 700; text-decoration: none;
+    transition: transform .15s, opacity .15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-1px); opacity: 0.9; }
+  .btn-secondary {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    padding: 16px 36px; border-radius: 8px;
+    font-size: 16px; font-weight: 600; text-decoration: none;
+    transition: background .15s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.17); }
+  .hero-note {
+    margin-top: 28px;
+    font-size: 13px; color: rgba(255,255,255,0.45);
+  }
+
+  /* PAIN */
+  .pain {
+    background: #fff8f8;
+    border-top: 3px solid var(--red);
+    padding: 48px 24px;
+    text-align: center;
+  }
+  .pain h2 { font-size: 22px; margin-bottom: 8px; color: var(--red); }
+  .pain p { font-size: 16px; color: var(--text); max-width: 640px; margin: 0 auto; }
+
+  /* SECTION */
+  section { padding: 72px 24px; }
+  section.alt { background: var(--gray); }
+  .container { max-width: var(--max); margin: 0 auto; }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--red);
+    margin-bottom: 10px;
+  }
+  h2.section-title {
+    font-size: clamp(22px, 3.5vw, 34px);
+    font-weight: 800; line-height: 1.2;
+    margin-bottom: 40px;
+  }
+
+  /* HOW IT WORKS */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 28px; }
+  .step {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    border: 1px solid var(--gray2);
+  }
+  .step-num {
+    width: 40px; height: 40px;
+    background: var(--red); color: var(--white);
+    border-radius: 50%; font-weight: 800; font-size: 17px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+  }
+  .step h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .step p { font-size: 14px; color: var(--muted); }
+
+  /* FEATURES */
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .feature {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    border: 1px solid var(--gray2);
+  }
+  .feature-icon { font-size: 32px; margin-bottom: 14px; }
+  .feature h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .feature p { font-size: 14px; color: var(--muted); }
+
+  /* VS TABLE */
+  .vs-table { width: 100%; border-collapse: collapse; border-radius: var(--radius); overflow: hidden; }
+  .vs-table th, .vs-table td {
+    padding: 14px 18px; text-align: left; font-size: 15px;
+    border-bottom: 1px solid var(--gray2);
+  }
+  .vs-table thead th { background: var(--black); color: var(--white); font-weight: 700; }
+  .vs-table thead th:first-child { border-radius: 0; }
+  .vs-table tbody tr:last-child td { border-bottom: none; }
+  .vs-table tbody tr:nth-child(odd) td { background: var(--gray); }
+  .ours { color: #1a7a1a; font-weight: 700; }
+  .theirs { color: #c0392b; }
+
+  /* ECONOMICS */
+  .econ-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media(max-width: 600px) { .econ-grid { grid-template-columns: 1fr; } }
+  .econ-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px;
+    border: 1px solid var(--gray2);
+  }
+  .econ-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+  .econ-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--gray2); font-size: 15px; }
+  .econ-row:last-child { border-bottom: none; font-weight: 800; font-size: 16px; }
+  .econ-row .val { font-weight: 600; }
+  .econ-note {
+    margin-top: 16px; font-size: 13px; color: var(--muted);
+    background: var(--gray); border-radius: 8px; padding: 12px 14px;
+  }
+
+  /* GUARANTEE */
+  .guarantee-box {
+    background: var(--black); color: var(--white);
+    border-radius: var(--radius); padding: 40px;
+    text-align: center;
+    max-width: 600px; margin: 0 auto;
+  }
+  .guarantee-box .g-icon { font-size: 48px; margin-bottom: 16px; }
+  .guarantee-box h3 { font-size: 22px; font-weight: 800; margin-bottom: 12px; }
+  .guarantee-box p { color: rgba(255,255,255,0.7); font-size: 16px; }
+
+  /* FORM */
+  .form-wrap {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 40px;
+    border: 1px solid var(--gray2);
+    max-width: 560px; margin: 0 auto;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+  .form-wrap h3 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .form-wrap .sub { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 13px 16px;
+    border: 1.5px solid var(--gray2); border-radius: 8px;
+    font-size: 15px; font-family: inherit;
+    transition: border-color .2s;
+    background: var(--white);
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--red);
+  }
+  .form-group textarea { height: 90px; resize: vertical; }
+  .form-submit {
+    width: 100%; background: var(--red); color: var(--white);
+    border: none; border-radius: 8px;
+    padding: 15px; font-size: 16px; font-weight: 700;
+    cursor: pointer; transition: opacity .2s;
+  }
+  .form-submit:hover { opacity: 0.88; }
+  .form-legal { font-size: 12px; color: var(--muted); margin-top: 12px; text-align: center; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black); color: rgba(255,255,255,0.5);
+    padding: 36px 24px; text-align: center; font-size: 13px;
+  }
+  footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+  footer a:hover { color: var(--white); }
+
+  /* UTILS */
+  .text-center { text-align: center; }
+  .mb-40 { margin-bottom: 40px; }
+  .tag {
+    display: inline-block;
+    background: rgba(200,16,46,0.08);
+    color: var(--red);
+    border-radius: 4px;
+    font-size: 12px; font-weight: 600;
+    padding: 3px 8px; margin: 2px;
+  }
+  .success-hidden { display: none; }
+  .success-msg {
+    background: #e8f5e9; border: 1px solid #a5d6a7;
+    border-radius: 8px; padding: 16px;
+    text-align: center; color: #2e7d32;
+    font-weight: 600; font-size: 15px;
+    margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">HONGQI <span>E-HS9</span> · Русификация</a>
+  <a href="#order" class="cta-nav">Оставить заявку</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Заводская прошивка по VIN</div>
+  <h1>Русификация HONGQI E-HS9<br>без потери <em>CarPlay</em></h1>
+  <p>Меняем блок мультимедиа на заводской, прошитый под VIN вашего автомобиля. Доставка по всей России и СНГ.</p>
+  <div class="hero-buttons">
+    <a href="#order" class="btn-primary">Оставить заявку</a>
+    <a href="#how" class="btn-secondary">Как это работает</a>
+  </div>
+  <p class="hero-note">Работаем по всей России, Казахстану и Беларуси</p>
+</div>
+
+<!-- PAIN -->
+<div class="pain">
+  <h2>Почему после стандартной русификации пропадает CarPlay?</h2>
+  <p>При перепрошивке существующего блока затрагиваются сертификаты Apple, привязанные к железу. Мы не перепрошиваем — мы заменяем блок. CarPlay работает, потому что блок новый.</p>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="alt" id="how">
+  <div class="container">
+    <div class="section-label">Процесс</div>
+    <h2 class="section-title">Как это работает</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Оставьте заявку</h3>
+        <p>Укажите VIN вашего E-HS9 и удобный способ связи</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Программируем блок</h3>
+        <p>Поставщик в Китае программирует блок на дилерском оборудовании FAW под ваш VIN</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Отправляем вам</h3>
+        <p>Блок доставляем курьером или почтой. Срок — 3–7 рабочих дней</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Меняете в сервисе</h3>
+        <p>Любой автосервис заменит блок за 1–1,5 часа. Это стандартная замена компонента</p>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <h3>Готово</h3>
+        <p>Полный русский интерфейс, CarPlay, Android Auto, HiCar — всё работает</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="section-label">Что входит</div>
+    <h2 class="section-title">Что вы получаете</h2>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">🇷🇺</div>
+        <h3>Полная русификация</h3>
+        <p>Приборная панель, мультимедиа, климат, ADAS, навигация — всё на русском</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"></div>
+        <h3>Apple CarPlay</h3>
+        <p>Работает штатно — блок новый, сертификаты не тронуты</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🤖</div>
+        <h3>Android Auto</h3>
+        <p>Полная интеграция с телефоном на Android</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📡</div>
+        <h3>Huawei HiCar</h3>
+        <p>Китайская платформа подключения — работает вместе с CarPlay</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🗺️</div>
+        <h3>Яндекс Навигатор</h3>
+        <p>Встроен в систему, голосовые команды на русском</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🏭</div>
+        <h3>Заводское качество</h3>
+        <p>Прошивка получена по официальным дилерским каналам FAW под ваш VIN</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VS -->
+<section class="alt">
+  <div class="container">
+    <div class="section-label">Сравнение</div>
+    <h2 class="section-title">Замена блока vs. стандартная русификация</h2>
+    <table class="vs-table">
+      <thead>
+        <tr>
+          <th>Параметр</th>
+          <th>Замена блока (мы)</th>
+          <th>Перепрошивка (конкуренты)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Apple CarPlay</td>
+          <td class="ours">✓ Сохраняется</td>
+          <td class="theirs">× Часто пропадает</td>
+        </tr>
+        <tr>
+          <td>Android Auto</td>
+          <td class="ours">✓ Работает</td>
+          <td>Зависит от мастера</td>
+        </tr>
+        <tr>
+          <td>Huawei HiCar</td>
+          <td class="ours">✓ Работает</td>
+          <td class="theirs">× Обычно нет</td>
+        </tr>
+        <tr>
+          <td>Тип прошивки</td>
+          <td class="ours">Заводская по VIN</td>
+          <td class="theirs">Неофициальная</td>
+        </tr>
+        <tr>
+          <td>Нужно везти машину</td>
+          <td class="ours">× Не нужно</td>
+          <td class="theirs">✓ Нужно (Москва/СПб)</td>
+        </tr>
+        <tr>
+          <td>Гарантия</td>
+          <td class="ours">Возврат денег + блока</td>
+          <td>12 мес. на ПО</td>
+        </tr>
+        <tr>
+          <td>Регионы</td>
+          <td class="ours">Вся Россия и СНГ</td>
+          <td class="theirs">Крупные города</td>
+        </tr>
+        <tr>
+          <td>Цена</td>
+          <td>150 000 ₽</td>
+          <td>120 000 ₽</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ECONOMICS -->
+<section id="economics">
+  <div class="container">
+    <div class="section-label">Экономика</div>
+    <h2 class="section-title">Стоимость и что происходит со старым блоком</h2>
+    <div class="econ-grid">
+      <div class="econ-card">
+        <h3>Стоимость замены</h3>
+        <div class="econ-row"><span>Новый блок с прошивкой (мы)</span><span class="val">150 000 ₽</span></div>
+        <div class="econ-row"><span>Установка в автосервисе</span><span class="val">~3 000 ₽</span></div>
+        <div class="econ-row"><span>Итого вложений</span><span class="val">~153 000 ₽</span></div>
+        <div class="econ-note">Цена фиксированная — без скрытых доплат и "за выезд"</div>
+      </div>
+      <div class="econ-card">
+        <h3>Старый блок</h3>
+        <div class="econ-row"><span>Рыночная цена снятого блока</span><span class="val">~150 000 ₽</span></div>
+        <p style="font-size:14px;color:var(--muted);margin-top:14px;">После замены снятый блок остаётся у вас в рабочем состоянии. Его можно продать самостоятельно — спрос на запчасти E-HS9 есть. Это ваше решение, мы не даём гарантий на его продажу.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="alt">
+  <div class="container text-center">
+    <div class="section-label">Гарантия</div>
+    <h2 class="section-title mb-40">Без рисков</h2>
+    <div class="guarantee-box">
+      <div class="g-icon">🛡️</div>
+      <h3>Полный возврат, если что-то не так</h3>
+      <p>Если блок не подошёл, пришёл нерабочим или результат вас не устроил — мы забираем блок и возвращаем деньги полностью. Без споров, без "докажите вину".</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="order">
+  <div class="container">
+    <div class="section-label">Заявка</div>
+    <h2 class="section-title text-center mb-40">Оставьте заявку</h2>
+    <div class="form-wrap">
+      <h3>Получить консультацию</h3>
+      <p class="sub">Расскажем что именно будет после замены блока на вашем автомобиле. Без обязательств.</p>
+      <form id="orderForm">
+        <div class="form-group">
+          <label>Ваше имя</label>
+          <input type="text" name="name" placeholder="Как вас зовут?" required>
+        </div>
+        <div class="form-group">
+          <label>Телефон или Telegram</label>
+          <input type="text" name="contact" placeholder="+7 999 000 00 00 или @username" required>
+        </div>
+        <div class="form-group">
+          <label>VIN автомобиля</label>
+          <input type="text" name="vin" placeholder="17 символов" maxlength="17" style="text-transform:uppercase">
+        </div>
+        <div class="form-group">
+          <label>Город / регион</label>
+          <input type="text" name="city" placeholder="Москва, Алматы, Минск...">
+        </div>
+        <div class="form-group">
+          <label>Вопросы или комментарии</label>
+          <textarea name="comment" placeholder="Что хотите уточнить?"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Отправить заявку →</button>
+        <p class="form-legal">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных</p>
+        <div class="success-msg success-hidden" id="successMsg">Заявка принята! Свяжемся с вами в течение нескольких часов.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 HONGQI E-HS9 Русификация &nbsp;·&nbsp; Работаем по всей России и СНГ</p>
+  <p style="margin-top:8px;">По всем вопросам: <a href="tel:+79990000000">+7 (999) 000-00-00</a> &nbsp;·&nbsp; <a href="https://t.me/username">Telegram</a></p>
+</footer>
+
+<script>
+document.getElementById('orderForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  // Здесь подключается Telegram Bot API или Formspree
+  var form = this;
+  var data = new FormData(form);
+  var text = '🆕 Новая заявка HONGQI E-HS9\n';
+  text += '👤 Имя: ' + (data.get('name') || '—') + '\n';
+  text += '📞 Контакт: ' + (data.get('contact') || '—') + '\n';
+  text += '🔑 VIN: ' + (data.get('vin') || '—') + '\n';
+  text += '🏙️ Город: ' + (data.get('city') || '—') + '\n';
+  text += '💬 Комментарий: ' + (data.get('comment') || '—');
+
+  // Отправка через Telegram Bot (замените ТОКЕН и CHAT_ID)
+  var BOT_TOKEN = 'ВСТАВЬТЕ_ТОКЕН_БОТА';
+  var CHAT_ID = 'ВСТАВЬТЕ_CHAT_ID';
+
+  fetch('https://api.telegram.org/bot' + BOT_TOKEN + '/sendMessage', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: CHAT_ID, text: text })
+  }).then(function() {
+    form.reset();
+    document.getElementById('successMsg').classList.remove('success-hidden');
+  }).catch(function() {
+    // Fallback — просто показать успех
+    form.reset();
+    document.getElementById('successMsg').classList.remove('success-hidden');
+  });
+});
+</script>
+
+</body>
+</html>
